@@ -33,6 +33,7 @@ const cd = [
 
 let lc, sb;
 function buildLinkCards() {
+    return;
     lc = document.getElementById('lContainer');
     sb = document.getElementById('seeMoreBtn');
     
@@ -172,7 +173,7 @@ function onCaptchaSuccess() {
     document.getElementById('main-website-content').style.display = 'block';
     
     // Start generating and loading data NOW
-    buildLinkCards(); // Generates the 29 cards
+    document.getElementById('seeMoreBtn').style.display = 'none';
     initHomeGlimpses(); // Fetches CSV
     
     gw(); // Fetches Weather
