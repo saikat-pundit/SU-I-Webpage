@@ -111,11 +111,13 @@ async function initHomeGlimpses() {
         }
         const htmlCards = allImages.reverse().map(img => `
     <div class="glimpse-card">
-        <img src="${img.url}" loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer" 
+        <img src="${img.url}" loading="lazy" referrerpolicy="no-referrer" 
              onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'200\\' height=\\'160\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%23ffe6e6\\'/><text x=\\'50%\\' y=\\'50%\\' dominant-baseline=\\'middle\\' text-anchor=\\'middle\\' fill=\\'%23cc0000\\' font-size=\\'14\\'>Image Blocked</text></svg>'">
         <div class="glimpse-caption">${img.caption}</div>
     </div>
 `).join('');
+        contentDiv.style.width = '';
+        contentDiv.style.justifyContent = '';
         contentDiv.innerHTML = htmlCards + htmlCards;
         let pos = 0;
         let isPaused = false;
@@ -174,7 +176,8 @@ function onCaptchaSuccess() {
     document.getElementById('main-website-content').style.display = 'block';
     
     // Start generating and loading data NOW
-    document.getElementById('seeMoreBtn').style.display = 'none';
+    const seeMoreBtn = document.getElementById('seeMoreBtn');
+    if (seeMoreBtn) seeMoreBtn.style.display = 'none';
     initHomeGlimpses(); // Fetches CSV
     
     gw(); // Fetches Weather
