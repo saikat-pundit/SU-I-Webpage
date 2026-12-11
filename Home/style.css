@@ -94,13 +94,15 @@
     line-height: 1.75;
 }
 .farewell-img {
-    max-width: 260px;
-    width: 80%;
-    height: auto;
+    max-width: 180px; /* Made smaller */
+    width: 60%;
+    max-height: 180px;
+    object-fit: contain;
     margin: 0 auto 1.5rem;
     display: block;
     border-radius: 12px;
 }
+
 .farewell-title {
     font-size: 1.6rem;
     line-height: 1.4;
@@ -124,15 +126,15 @@
     text-align: left;
 }
 .farewell-highlight {
-    background: linear-gradient(135deg, #fff3e0, #ffe0b2);
-    border-left: 5px solid var(--s);
-    border-radius: 10px;
-    padding: 1.1rem 1.3rem;
     margin: 1.5rem 0;
     text-align: left;
-    color: #5a3d1a;
+    color: #444;
     font-size: 1rem;
-    box-shadow: 0 4px 12px rgba(230,126,34,0.15);
+    font-weight: bold; /* Only bold text */
+    background: transparent;
+    border: none;
+    padding: 0;
+    box-shadow: none;
 }
 .farewell-highlight strong em {
     color: var(--a);
@@ -151,7 +153,9 @@
     border-radius: 8px;
     padding: 1rem 1.2rem;
     text-align: left;
+    border-left: 5px solid var(--succ); /* Optional: Adds a nice green accent */
 }
+
 .farewell-signoff {
     margin-top: 1.8rem;
     font-size: 1.1rem;
