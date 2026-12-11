@@ -110,11 +110,12 @@ async function initHomeGlimpses() {
             return;
         }
         const htmlCards = allImages.reverse().map(img => `
-            <div class="glimpse-card">
-                <img src="${img.url}" loading="lazy" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'200\\' height=\\'160\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%23ffe6e6\\'/><text x=\\'50%\\' y=\\'50%\\' dominant-baseline=\\'middle\\' text-anchor=\\'middle\\' fill=\\'%23cc0000\\'>Failed</text></svg>'">
-                <div class="glimpse-caption">${img.caption}</div>
-            </div>
-        `).join('');
+    <div class="glimpse-card">
+        <img src="${img.url}" loading="lazy" crossorigin="anonymous" referrerpolicy="no-referrer" 
+             onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'200\\' height=\\'160\\'><rect width=\\'100%\\' height=\\'100%\\' fill=\\'%23ffe6e6\\'/><text x=\\'50%\\' y=\\'50%\\' dominant-baseline=\\'middle\\' text-anchor=\\'middle\\' fill=\\'%23cc0000\\' font-size=\\'14\\'>Image Blocked</text></svg>'">
+        <div class="glimpse-caption">${img.caption}</div>
+    </div>
+`).join('');
         contentDiv.innerHTML = htmlCards + htmlCards;
         let pos = 0;
         let isPaused = false;
@@ -184,7 +185,9 @@ function onCaptchaSuccess() {
 }
 async function gw() {
     try {
-        let r = await fetch(`https://api.openweathermap.org/data/2.5/weather?id=1277029&units=metric&appid=9a61d32264aa8c10b35e3217a60e61f7`), d = await r.json();
+        let r = await fetch(`https://api.openweathermap.org/data/2.5/weather?id=1277029&units=metric&appid=9a61d32264aa8c10b35e3217a60e61f7&t=${Date.now()}`);
+        if(!r.ok) throw new Error("API Limit");
+        let d = await r.json();        
         if(d.main) {
             let m = {'01d':'sun','01n':'moon','02d':'cloud-sun','02n':'cloud-moon','03d':'cloud','04d':'cloud','09d':'cloud-rain','10d':'cloud-sun-rain','11d':'bolt','13d':'snowflake','50d':'smog'};
             document.getElementById('w-icon').className = `fas fa-${m[d.weather[0].icon.replace('n','d')]||'cloud'} weather-icon`;
@@ -195,10 +198,9 @@ async function gw() {
             document.getElementById('w-data').innerHTML = `<span><i class="fas fa-temperature-half"></i> ${Math.round(d.main.temp)}°C</span><span>${d.weather[0].description}</span><span><i class="fas fa-temperature-high"></i> Feel: ${Math.round(d.main.feels_like)}°C</span><span><i class="fas fa-tint"></i> ${d.main.humidity}%</span><span><i class="fas fa-wind"></i> ${Math.round(d.wind.speed)} m/s</span><span><i class="fas fa-eye"></i> ${(d.visibility/1000).toFixed(1)} km</span><span><i class="fas fa-sun"></i> ${sunrise}</span><span><i class="fas fa-moon"></i> ${sunset}</span>`;
         }
     } catch(e) { 
-        document.getElementById('w-data').innerHTML = '<span>Weather data unavailable</span>'; 
+        document.getElementById('w-data').innerHTML = '<span><i class="fas fa-cloud"></i> Weather Offline (API Limit)</span>'; 
     }
 }
-
 document.getElementById('logoBtn').addEventListener('click', async () => {
     if(prompt("Enter password:") !== "sosojojo") return alert("Access denied.");
     document.getElementById('dtContainer').classList.add('active');
