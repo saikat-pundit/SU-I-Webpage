@@ -118,7 +118,7 @@ async function initHomeGlimpses() {
     }
 }
 
-// Renders the farewell message below Glimpses of Good Practices
+// Renders the farewell message with image above, below Glimpses of Good Practices
 function renderFarewellMessage() {
     const wrapper = document.getElementById('home-marquee-wrapper');
     if (!wrapper) return;
@@ -126,6 +126,9 @@ function renderFarewellMessage() {
     farewell.id = 'farewell-message';
     farewell.style.cssText = 'max-width: 800px; margin: 40px auto 60px; padding: 30px 25px; text-align: center; font-family: Georgia, serif; line-height: 1.8; color: #333;';
     farewell.innerHTML = `
+        <div style="text-align: center; margin-bottom: 30px;">
+            <img src="https://i.ibb.co/gMWzts9T/Screenshot.png" alt="Farewell" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.15);">
+        </div>
         <h2 style="font-size: 1.6em; margin-bottom: 20px; color: #1a237e;">Every Journey Has Its Finish Line. Every Story Leaves a Mark.</h2>
         <p style="margin-bottom: 16px;">Some journeys are measured in miles. Others are measured in memories, moments, and the lives we touch along the way.</p>
         <p style="margin-bottom: 16px;">This little website was never just a collection of pages, forms, and information. It was a shared space built with purpose, shaped by countless contributions, and made meaningful by the schools and people who became part of its journey.</p>
@@ -145,7 +148,7 @@ function onCaptchaSuccess() {
     document.getElementById('main-website-content').style.display = 'block';
     buildLinkCards();       // hides link card container
     initHomeGlimpses();     // loads CSV glimpses
-    renderFarewellMessage(); // adds farewell message below glimpses
+    renderFarewellMessage(); // adds farewell message with image below glimpses
     gw();
     setInterval(gw, 300000);
     updateClock();
